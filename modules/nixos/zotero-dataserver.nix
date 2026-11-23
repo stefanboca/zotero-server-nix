@@ -774,7 +774,11 @@ in {
           "network-online.target"
           "phpfpm-zotero-dataserver.service"
         ];
-        environment = portalLoggingEnvironment // {XDG_STATE_HOME = "%S/zotero-dataserver";};
+        environment =
+          portalLoggingEnvironment
+          // {
+            XDG_STATE_HOME = "%S/zotero-dataserver";
+          };
         serviceConfig =
           restartAlways
           // {
@@ -782,11 +786,11 @@ in {
             Group = "zotero-portal";
             RuntimeDirectory = "zotero-portal";
             RuntimeDirectoryMode = "0750";
+            WorkingDirectory = "${cfg.portal.package.support}/share/zotero-portal";
             StateDirectory = "zotero-dataserver";
             StateDirectoryMode = "0700";
             UMask = "0007";
             ExecStart = "${getExe cfg.portal.package} --config /etc/zotero-dataserver/portal.toml serve";
-            WorkingDirectory = "${cfg.portal.package}/share/zotero-portal";
             LoadCredential = [
               "DATABASE_URL:${portalDatabaseUrlFile}"
               "AUTH_SALT:${credentialFiles.authSalt}"
